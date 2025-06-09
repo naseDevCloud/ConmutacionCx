@@ -1,0 +1,68 @@
+{% extends "layouts/layout.html" %}
+{%load static%}
+
+{% block title %}             
+    {{titulo}}
+{% endblock %} 
+
+{% block content %}    
+<div class="content__general comprobacion">
+    <h2 class="titulo__pagina">Comprobacion de Llamadas a <br>Centrales PSTN</h2>
+
+    <form method="get" class="form__select-comprobacion" name="form_select">
+        <select class="form_select region" name="region" id="region">
+            <option>CAPITAL</option>
+            <option>CENTRAL</option>
+            <option>CENTRO OCCIDENTE</option>
+            <option>OCCIDENTE</option>
+            <option>ORIENTE</option>
+            <option>GUAYANA</option>
+            <option>LOS ANDES</option>
+        </select>
+        <button type="submit" class="form-select button">Buscar</button>
+    </form>
+
+    <table class="tabla">
+    <thead>
+        <tr>
+            <th>NOMBRE</th>
+            <th>TECNOLOGIA</th>
+            <th>REGION</th>
+            <th>CONTESTADORA</th>
+            <th>SERIAL</th>
+            <th>OPERATIVIDAD</th>
+            
+        </tr>
+    </thead>
+    <tbody class="contenido__tabla">
+    {% for central in centrales %}
+        <tr>
+            <td>{{central.nombre}}</td>
+            <td>{{central.tecnologia}}</td>
+            <td>{{central.region}}</td>
+            <td>{{central.contestadora}}</td>
+            <td>{{central.serial}}</td>
+            <td class="form__ope">
+                <form method="GET" id="serviciosCentrales {{central.id}}" class="form__central" action="{%url 'editar'%}" > 
+                        <input type="hidden" id="idCentral" name="idCentral" value="{{central.id}}">        
+                        <input type="radio" id="validar1" name="operatividad" value="1">
+                        <label for="validar1">Operativo</label>
+                        <input type="radio" id="validar2" name="operatividad" value="0">
+                        <label for="validar2">F/S</label>
+                        <button type="submit" form="serviciosCentrales {{central.id}}" id="submitBtn">Actualizar</button>
+                    
+                </form>
+            </td>      
+        
+        </tr>
+    {% endfor %}
+
+    </tbody>
+    <tfoot>
+        
+    </tfoot>
+
+</table>
+</div>
+
+{% endblock %} 

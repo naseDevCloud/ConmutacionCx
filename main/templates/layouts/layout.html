@@ -1,0 +1,71 @@
+{%load static%}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf_token" content="{{ csrf_token }}">
+    <title> 
+        
+        {% block title %}             
+        
+        {% endblock %} 
+        | Conmutacion | COR
+    </title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="header__main">
+
+        <div class="image__cantv">
+            <a href="{%url 'index'%}"><img src="{% static 'images/logos/cantv-white.png'%}" alt="Logo cantv"></a>
+        </div>
+
+        <nav class="nav__main">
+            <ul class="ul__nav">
+                <li class="li__nav"><a href="{%url 'index'%}">Inicio</a></li>
+                <li class="li__nav">
+                    <a href="{%url 'listado'%}" class="categoria__desplegable">Documentacion</a>
+                    <ul class="ul__category">
+
+                        {%for category in categoria %}
+
+                            
+
+                            <li class="li__category">
+                                <a href="{%url 'categoriaPage' category.0 %} ">{{category.1}}</a>
+
+                                <ul class="ul__subcategory">
+                                {% for subcategories in subcategory %}
+                                        {% if subcategories.2 == category.0  %}
+                                            
+                                                <li class="li__subcategory"><a href="{%url 'subPage' subcategories.0 %}">{{subcategories.1}}</a></li>
+                                            
+                                        {% endif %}
+                                {% endfor %}
+                                </ul>
+                                
+                                
+                                
+                            </li>
+                        {%endfor %}
+                    </ul>
+                </li>
+                <li class="li__nav"><a href="#">Llamadas de<br>Comprobación</a></li>
+                <li class="li__nav"><a href="#">Impacto</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+    <main class="main__content">
+        {% block content %}             
+        
+        {% endblock %} 
+    </main>
+
+    <footer class="main__footer">
+            <b>COR Conmutacion | BITACORA  &copy; {%now "d/m/Y"%}</b>
+    </footer>
+</body>
+
+</html>

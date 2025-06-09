@@ -1,0 +1,19 @@
+{% extends "layouts/layout.html" %}
+{%load static%}
+{% block title %}             
+    INICIO   
+{% endblock %} 
+
+{% block content %}           
+        
+     <div class="content__general">
+        
+        <h2 class="titulo__pagina">{{subcategoria.nombre}}</h2>
+       
+        {% include "articulos/articles.html" %}
+        
+        
+     </div>
+    
+    
+{% endblock %} 

@@ -1,0 +1,16 @@
+{% extends "layouts/layout.html" %}
+
+{% block title %}             
+    INICIO   
+{% endblock %} 
+
+{% block content %}           
+
+     <div class="content__general">
+        <h2 class="titulo__pagina">{{categoria_object.nombre}}</h2>
+        <h3 class="category__descripcion-detallada">{{categoria_object.detalles}}</h3>
+        {% include "articulos/articles.html" %}
+     </div>
+    
+    
+{% endblock %} 

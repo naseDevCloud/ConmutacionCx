@@ -1,0 +1,43 @@
+{% extends "layouts/layout.html" %}
+{%load static%}
+
+
+{% block title %}             
+    {{titulo}}
+{% endblock %} 
+
+{% block content %}
+<div class="content__general comprobacion">
+    <h2 class="titulo__pagina">Estado de Centrales PSTN </h2>
+
+    <select name="region" id="region" class="select__event">
+        <option selected>CAPITAL</option>
+        <option>CENTRAL</option>
+        <option>CENTRO OCCIDENTE</option>
+        <option>OCCIDENTE</option>
+        <option>ORIENTE</option>
+        <option>GUAYANA</option>
+        <option>LOS ANDES</option>
+    </select>
+
+
+    <table class="tabla">
+    <thead>
+        <tr>
+            <th>NOMBRE</th>
+            <th>TECNOLOGIA</th>
+            <th>REGION</th>
+            <th>CONTESTADORA</th>
+            <th>SERIAL</th>
+            <th>STATUS</th>
+            
+        </tr>
+    </thead>
+    <tbody class="contenido__tabla">
+        
+    </tbody>
+    </table>
+</div>
+
+<script src="{% static 'js/comprobacion/validator.js' %}"></script> 
+{% endblock %} 

@@ -1,0 +1,63 @@
+{% extends "layouts/layout.html" %}
+{%load static%}
+{% block title %}             
+    
+{% endblock %} 
+
+{% block content %}             
+    
+
+    <div class="content__detail-article">
+        
+        
+        <div class="div__article">
+            <div class="div__img-article">
+
+                <button class="slider-btn prev-btn">&lt;</button>
+                <div class="slider-track">
+                    {%for image in imagenes%}
+                        <div class="slide">
+                            <img src="{{image.imagen.url}}" alt="imagen {{forloop.counter}} de {{article.titulo}}" class="image__article" load="lazy">
+                        </div>
+                    {%endfor%}
+                </div>
+                
+                <button class="slider-btn next-btn">&gt;</button>
+                <div class="slider-indicators">
+                {% for image in imagenes %}
+                <span class="indicator {% if forloop.first %}active{% endif %}" 
+                    data-slide="{{ forloop.counter0 }}"></span>
+                {% endfor %}
+                </div>
+                
+            </div>
+
+
+
+            <article class="content__article">
+                <h2>{{article.titulo}}</h2>
+                <br>
+                {{article.contenido|safe}}
+            </article>
+        </div>       
+
+        <aside class="content__relacional">
+            <h3>Contenido <br>Relacionado al Tema</h3>
+
+            {%for articulo in content_similar%}
+                {% if articulo != article %}
+                    <div class="content__relacional-list">
+                        <hr class="separador_relacional">
+                        <h4><a href="{% url 'articuloDetail' articulo.id %}">{{articulo.titulo}}</a></h3>
+                        <span> {{articulo.subcategoria.nombre}}  </span>
+                        
+                    </div>
+                {% endif %} 
+                    
+
+                
+            {%endfor%}
+        </aside>
+    </div>
+    <script src="{% static 'js/articulos/slideArticle.js' %}"></script>
+{% endblock %} 

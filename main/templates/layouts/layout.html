@@ -51,7 +51,18 @@
                         {%endfor %}
                     </ul>
                 </li>
-                <li class="li__nav"><a href="#">Llamadas de<br>Comprobación</a></li>
+                <li class="li__nav">
+                    <a  class="categoria__desplegable">Llamadas de<br>Comprobación</a>
+                    <ul class="ul__category">
+                            <li class="li__category">
+                                <a href="{%url 'comprobacion'%} ">Editar Estado de Centrales</a>
+                            </li>
+                            <li class="li__category">
+                                <a href="{%url 'estado'%} ">Estado de Centrales</a>
+                            </li>
+
+                    </ul>
+                </li>
                 <li class="li__nav"><a href="#">Impacto</a></li>
                 
             </ul>

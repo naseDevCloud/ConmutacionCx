@@ -1,0 +1,77 @@
+{% extends "layouts/layout.html" %}
+{%load static%}
+
+{% block title %}             
+    {{title}} 
+{% endblock %} 
+
+{% block content %}
+<div class="content__general comprobacion">
+
+    <h2 class="titulo__pagina">Impacto de Afectación de Servicios</h2>
+        <div class="botones-impacto">
+        <button id="cargar-datos" class="btn__carga">Cargar Centrales</button>
+        <button id="mostrar-resumen" class="btn__resumen" disabled>Generar Resumen</button>
+        </div>
+        
+        <div id="tabla-container" class="div-tabla__impacto" style="display: none;">
+            <table id="centrales-table" class="tabla">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Seleccionar</th>
+                        <th>Código Contable</th>
+                        <th>Central</th>
+                        <th>Modelo</th>
+                        <th>Serial</th>
+                        <th>Voz</th>
+                        <th>Aba</th>
+                        <th>Afectación</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal de Resumen -->
+    <div class="modal__resumen-impacto" id="resumenModal" tabindex="-1" aria-hidden="true">
+            <label for="open__resumen" class="svg__resumen">
+                <svg fill="#000000" height="200px" width="200px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 319 319" xml:space="preserve"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path d="M309,30.5H122c-5.514,0-10,4.486-10,10v41c0,5.514,4.486,10,10,10h187c5.514,0,10-4.486,10-10v-41 C319,34.986,314.514,30.5,309,30.5z"></path> <path d="M65,30.5H10c-5.514,0-10,4.486-10,10v41c0,5.514,4.486,10,10,10h55c5.514,0,10-4.486,10-10v-41 C75,34.986,70.514,30.5,65,30.5z"></path> <path d="M65,129.5H10c-5.514,0-10,4.486-10,10v41c0,5.514,4.486,10,10,10h55c5.514,0,10-4.486,10-10v-41 C75,133.986,70.514,129.5,65,129.5z"></path> <path d="M309,129.5H122c-5.514,0-10,4.486-10,10v41c0,5.514,4.486,10,10,10h187c5.514,0,10-4.486,10-10v-41 C319,133.986,314.514,129.5,309,129.5z"></path> <path d="M65,227.5H10c-5.514,0-10,4.486-10,10v41c0,5.514,4.486,10,10,10h55c5.514,0,10-4.486,10-10v-41 C75,231.986,70.514,227.5,65,227.5z"></path> <path d="M309,227.5H122c-5.514,0-10,4.486-10,10v41c0,5.514,4.486,10,10,10h187c5.514,0,10-4.486,10-10v-41 C319,231.986,314.514,227.5,309,227.5z"></path> </g> </g>
+                </svg>
+            </label>
+            <input type="checkbox" class="open__resumen" id="open__resumen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <label for="open__resumen" class="close__resumen">X</label>
+                    <h4 class="modal-title">Resumen de Afectación</h5>
+                    
+                </div>
+                <div class="modal-body">
+                    <table id="resumen-table" class="tabla__resumen-impacto">
+                        <thead>
+                            <tr>
+                                <th>CC</th>
+                                <th>Central</th>
+                                <th>Modelo</th>
+                                <th>Serial</th>
+                                <th>Voz</th>
+                                <th>ABA</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <h5>Totales:</h5>
+                        <p id="total-voz" class="servicio-afectado">Servicios de Voz afectados: 0</p>
+                        <p id="total-aba" class="servicio-afectado">Servicios de ABA afectados: 0</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+    </div>
+</div>
+
+<script src="{% static 'js/impacto/impacto.js' %}"></script> 
+{% endblock%}
+

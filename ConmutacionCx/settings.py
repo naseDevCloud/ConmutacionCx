@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'ckeditor',
     'main',
     'blog',
-    'comprobacionCentrales'
+    'comprobacionCentrales',
+    'impacto'
 ]
 
 MIDDLEWARE = [

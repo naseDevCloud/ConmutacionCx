@@ -23,6 +23,7 @@ urlpatterns = [
     path('Cantv/3453re2/sadqwe/',include('main.urls')),
     path('', include('blog.urls')),
     path('',include('comprobacionCentrales.urls')),
+    path('', include('impacto.urls')),
 ]
 
 # configuracion de carga imagenes

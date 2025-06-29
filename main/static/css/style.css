@@ -171,6 +171,7 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    position: relative;
    
 }
 
@@ -532,6 +533,102 @@ border-collapse: collapse;
     max-width: 13em;
 }
 
+/*IMPACTO USUARIOS TABLA Y RESUMEN*/
+
+.modal__resumen-impacto{
+    background-color: rgb(60, 91, 150) ;
+    padding: 5px;
+    display: block;
+    position: fixed;
+    border-radius: 5px 0px 0px 5px;
+    right: 0px;
+    top: 18%;
+    width: 55px;
+    height: 55px;
+}
+
+.botones-impacto{
+    margin: 2rem;
+}
+.botones-impacto button{
+    padding: 1em;
+    cursor: pointer;
+    border: 1.5px solid rgb(60, 91, 150); 
+    border-radius: 2px;
+    font-size: 16px;
+    transition: background-color .4s ease-in,
+                border .5s ease-out,
+                font-size .1s ease-in;
+
+    &&:hover{
+        background-color: rgb(60, 91, 150); 
+        border: 1.8px solid #b1b1b1;
+        color: #fff;
+        font-size: 16.5px;
+    }
+}
+.botones-impacto button:disabled{
+    cursor: not-allowed;
+}
+
+.modal-header{
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+
+.modal-content{
+    display: none;
+    background-color: #afafafa8;
+    border: 2px solid rgba(85, 121, 187, 0.582);
+    border-radius: 5px 0px 5px 5px;
+    min-width: 30rem;
+}
+.open__resumen{
+    display: none;
+    
+    
+}
+.close__resumen{
+    display: block;
+    font-weight: 750;
+    position: absolute;
+    left: 1px;
+    top: 1px;
+}
+
+
+.open__resumen:checked ~ .modal-content{
+    display: flex;
+    flex-direction: column ;
+    position: fixed;
+    align-items: center;
+    right: 55px;
+    top: 18%;
+    
+}
+
+.svg__resumen svg{
+    cursor: pointer;
+    width: 95%;
+    height: 95%;
+    fill: #fff;
+   
+}
+
+.modal-body{
+    overflow-y: auto;
+}
+
+.tabla__resumen-impacto{
+    min-height: 4rem;
+    padding: .5rem;
+    text-align: center;
+
+}
+.tabla__resumen-impacto thead tr th{
+    padding: 5px 15px;
+}
 
 /*FOOTER*/
 
